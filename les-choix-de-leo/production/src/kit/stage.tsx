@@ -1,7 +1,7 @@
 import React, {createContext, useContext, useId} from 'react';
 import {AbsoluteFill, Sequence, interpolate, useCurrentFrame} from 'remotion';
 import {noise2D} from '@remotion/noise';
-import {OffsetProvider} from '../timeline';
+import {OffsetProvider, useAbsFrame} from '../timeline';
 import {H, W, clamp, ease} from '../theme';
 
 /** Identifiant unique utilisable dans url(#...). */
@@ -50,7 +50,8 @@ export const Camera: React.FC<{
   drift?: number;
   children: React.ReactNode;
 }> = ({keys = [], shake = 0, drift = 1, children}) => {
-  const f = useCurrentFrame();
+  // images absolues : les clés se synchronisent sur la narration
+  const f = useAbsFrame();
   const c = camAt(keys, f);
   const amp = typeof shake === 'function' ? shake(f) : shake;
   const dx = noise2D('cx', f * 0.02, 0) * 6 * drift + noise2D('sx', f * 0.6, 0) * amp;

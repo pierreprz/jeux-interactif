@@ -308,7 +308,7 @@ type Dim = {
   face: number; // allongement du visage
 };
 
-const DIMS: Record<Build, Dim> = {
+export const DIMS: Record<Build, Dim> = {
   child: {headR: 98, headY: -352, sh: 46, hip: 40, torsoTop: -252, torsoBot: -128, legW: 30, arm1: 64, arm2: 60, armW: 26, hand: 17, eye: 1.08, face: 0.96},
   kid: {headR: 112, headY: -458, sh: 62, hip: 52, torsoTop: -338, torsoBot: -172, legW: 38, arm1: 92, arm2: 86, armW: 32, hand: 21, eye: 1, face: 0.97},
   teen: {headR: 102, headY: -628, sh: 80, hip: 60, torsoTop: -520, torsoBot: -292, legW: 44, arm1: 128, arm2: 118, armW: 36, hand: 23, eye: 0.84, face: 1.05},

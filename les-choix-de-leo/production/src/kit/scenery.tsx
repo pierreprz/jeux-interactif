@@ -1,5 +1,5 @@
 import React from 'react';
-import {random, useCurrentFrame} from 'remotion';
+import {random} from 'remotion';
 import {darken, lighten} from '../theme';
 import {useUid} from './stage';
 import {useAbsFrame} from '../timeline';
@@ -58,7 +58,7 @@ export const Tree: React.FC<{x: number; y: number; s?: number; c?: string; trunk
   seed = 0,
   sway = true,
 }) => {
-  const f = useCurrentFrame();
+  const f = useAbsFrame();
   const a = sway ? Math.sin(f * 0.03 + seed) * 1.2 : 0;
   const dk = darken(c, 0.18);
   const lt = lighten(c, 0.2);

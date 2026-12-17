@@ -20,7 +20,7 @@ const fonts: [string, string, string][] = [
 ];
 let fontsStarted = false;
 export const ensureFonts = () => {
-  if (fontsStarted) return;
+  if (fontsStarted || typeof document === 'undefined') return;
   fontsStarted = true;
   for (const [family, file, weight] of fonts) {
     loadFont({family, url: staticFile(`fonts/${file}`), weight});

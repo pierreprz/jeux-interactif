@@ -89,9 +89,16 @@ export const useAbsFrame = () => useCurrentFrame() + useContext(OffsetContext);
 const normalize = (s: string) =>
   s
     .toLowerCase()
+    .replace(/\u2019/g, "'")
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/[^a-z0-9']/g, '');
+/** Formes comparables d'un mot : entier et sans élision (l', d', j', qu'…). */
+const forms = (s: string) => {
+  const n = normalize(s);
+  const i = n.indexOf("'");
+  return i >= 0 ? [n.replace(/'/g, ''), n.slice(i + 1)] : [n];
+};
 
 export const segOf = (tl: Timeline, id: string): TSeg => {
   const s = tl.byId[id];
@@ -101,16 +108,15 @@ export const segOf = (tl: Timeline, id: string): TSeg => {
 /** Image (absolue) où un mot est prononcé dans un segment. n = n-ième occurrence. */
 export const wordAt = (tl: Timeline, segId: string, word: string, n = 0, edge: 's' | 'e' = 's'): number => {
   const s = segOf(tl, segId);
-  const target = normalize(word);
+  const target = normalize(word).replace(/'/g, '');
   let count = 0;
   for (const w of s.words) {
-    if (normalize(w.w).startsWith(target)) {
+    if (forms(w.w).some((f) => f.startsWith(target))) {
       if (count === n) return edge === 's' ? w.s : w.e;
       count++;
     }
   }
-  console.warn(`Mot "${word}" introuvable dans ${tl.videoId}/${segId}`);
-  return s.start;
+  throw new Error(`Mot "${word}" (#${n}) introuvable dans ${tl.videoId}/${segId}`);
 };
 
 /** Ouverture de bouche d'un personnage à l'image absolue f (0..1). */
