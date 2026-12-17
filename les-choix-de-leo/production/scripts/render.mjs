@@ -48,7 +48,7 @@ if (cmd === 'stills') {
       serveUrl,
       composition,
       codec: 'h264',
-      crf: 21,
+      crf: 25,
       x264Preset: 'medium',
       pixelFormat: 'yuv420p',
       audioCodec: 'aac',
@@ -85,6 +85,13 @@ if (cmd === 'stills') {
     });
     console.log(`\n${id} : ${((Date.now() - t) / 1000).toFixed(0)} s`);
   }
+} else if (cmd === 'test') {
+  // node scripts/render.mjs test <id> <from> <to> <crf> <out.mp4>
+  const [id, a, b, crf, out] = args;
+  const composition = await comp(id);
+  const t = Date.now();
+  await renderMedia({serveUrl, composition, codec: 'h264', crf: Number(crf), x264Preset: 'medium', pixelFormat: 'yuv420p', audioCodec: 'aac', audioBitrate: '160k', outputLocation: out, inputProps: {id}, frameRange: [Number(a), Number(b)], concurrency: os.cpus().length, imageFormat: 'jpeg', jpegQuality: 92, browserExecutable, chromiumOptions, logLevel: 'error'});
+  console.log(`test ${((Date.now() - t) / 1000).toFixed(0)} s`);
 } else {
-  console.log('usage: stills <id> <dir> frames... | video <id|all>');
+  console.log('usage: stills <id> <dir> frames... | video <id|all> | test <id> <from> <to> <crf> <out>');
 }

@@ -2,9 +2,10 @@ import React, {useMemo} from 'react';
 import {AbsoluteFill, interpolate} from 'remotion';
 import {Timeline, TimelineOpts, TimelineProvider, buildTimeline, segOf, useAbsFrame, useTL, wordAt} from '../timeline';
 import {Shot, ShotTrack, Camera} from '../kit/stage';
-import {Grain, Vignette} from '../kit/fx';
+import {Vignette} from '../kit/fx';
 import {DIMS, LOOKS} from '../kit/Character';
 import {MusicCue, SfxCue, Soundtrack} from '../kit/sound';
+import {Bubble} from '../kit/ui';
 import {H, W, clamp, ease, ensureFonts} from '../theme';
 
 ensureFonts();
@@ -38,7 +39,6 @@ export const VideoShell: React.FC<{def: VideoDef}> = ({def}) => {
         <ShotTrack shots={shots} end={tl.duration} />
         {def.overlay ? def.overlay(tl) : null}
         <Vignette o={0.22} />
-        <Grain o={0.05} />
         <Soundtrack tl={tl} music={music} sfx={sfx} />
       </AbsoluteFill>
     </TimelineProvider>
@@ -147,3 +147,26 @@ export const useShot = () => {
 /** Interpolation bornée (images absolues). */
 export const lerp = (f: number, a: number, b: number, v0: number, v1: number, e: (t: number) => number = ease.inOut) =>
   interpolate(f, [a, b], [v0, v1], {...clamp, easing: e});
+
+/** Bulle placée au-dessus de la tête d'un personnage (caméra fixe donnée). */
+export const Say: React.FC<{
+  seg: string;
+  who: string;
+  x: number;
+  y: number;
+  s?: number;
+  cam: CamPos;
+  side?: 'left' | 'right' | 'center';
+  w?: number;
+  dx?: number;
+  dy?: number;
+  style?: 'speech' | 'shout' | 'thought' | 'whisper';
+  size?: number;
+  text?: string;
+  from?: number;
+  to?: number;
+  minY?: number;
+}> = ({seg, who, x, y, s = 1, cam, side = 'right', w = 700, dx = 0, dy = 0, style, size = 48, text, from, to, minY = 250}) => {
+  const [sx, sy] = scr(cam, x, headTop(who, y, s));
+  return <Bubble seg={seg} x={sx + dx} y={Math.max(minY, sy - 6 + dy)} side={side} w={w} style={style} size={size} lift={56} text={text} from={from} to={to} />;
+};

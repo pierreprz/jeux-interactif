@@ -771,7 +771,7 @@ export const Character: React.FC<CharacterProps> = (p) => {
           <path d={`M ${sx} ${sy} L ${sx + d1x * 26} ${sy + d1y * 26}`} stroke={top} strokeWidth={d.armW + 10} strokeLinecap="round" />
         ) : null}
         <circle cx={hx - d2x * 6} cy={hy2 - d2y * 6} r={d.armW * 0.48} fill={cuff} />
-        {held ? <g transform={`translate(${hx} ${hy2})`}>{held}</g> : null}
+        {held ? <g transform={`translate(${hx} ${hy2}) scale(${face} 1)`}>{held}</g> : null}
         <Hand x={hx} y={hy2} r={d.hand} ang={handAng} shape={shape} skin={skin} side={side} />
       </g>
     );
