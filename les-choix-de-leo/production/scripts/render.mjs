@@ -21,6 +21,13 @@ const t0 = Date.now();
 const serveUrl = await bundle({entryPoint: path.join(root, 'src/index.ts'), rspack: true, enableCaching: true});
 console.log(`bundle ${((Date.now() - t0) / 1000).toFixed(1)} s`);
 
+/** Ajoute « -tune animation » à l'encodage x264. */
+const tuneAnimation = ({args}) => {
+  const i = args.indexOf('libx264');
+  if (i === -1 || args.includes('-tune')) return args;
+  return [...args.slice(0, i + 1), '-tune', 'animation', ...args.slice(i + 1)];
+};
+
 const comp = async (id) =>
   selectComposition({serveUrl, id, inputProps: {id}, browserExecutable, chromiumOptions, logLevel: 'error'});
 
@@ -48,8 +55,10 @@ if (cmd === 'stills') {
       serveUrl,
       composition,
       codec: 'h264',
-      crf: 25,
-      x264Preset: 'medium',
+      // Dessin animé : « tune animation » + CRF 28 ≈ 4× plus léger, sans perte visible.
+      crf: 28,
+      x264Preset: 'slow',
+      ffmpegOverride: tuneAnimation,
       pixelFormat: 'yuv420p',
       audioCodec: 'aac',
       audioBitrate: '160k',
@@ -84,6 +93,17 @@ if (cmd === 'stills') {
       logLevel: 'error',
     });
     console.log(`\n${id} : ${((Date.now() - t) / 1000).toFixed(0)} s`);
+  }
+} else if (cmd === 'sprites') {
+  // node scripts/render.mjs sprites <dossier> [noms...] : personnages détourés (PNG transparents)
+  const [outDir, ...only] = args;
+  mkdirSync(outDir, {recursive: true});
+  const names = only.length ? only : ['leo-wave', 'leo-think', 'leo-calm', 'leo-loupe', 'leo-hero', 'leo-cheer', 'ines-wave', 'sami-thumbs', 'diallo-wave', 'trio', 'classe'];
+  for (const name of names) {
+    const composition = await selectComposition({serveUrl, id: 'Sprite', inputProps: {name}, browserExecutable, chromiumOptions, logLevel: 'error'});
+    const out = path.join(outDir, `${name}.png`);
+    await renderStill({serveUrl, composition, frame: 0, output: out, imageFormat: 'png', inputProps: {name}, browserExecutable, chromiumOptions, logLevel: 'error'});
+    console.log(out);
   }
 } else if (cmd === 'test') {
   // node scripts/render.mjs test <id> <from> <to> <crf> <out.mp4>

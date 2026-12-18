@@ -5,7 +5,9 @@ dist
 
 # Ignore the output video from Git but not videos you import into src/.
 out
-build/
+build/*
+# Chronologie des sous-titres : nécessaire pour construire le jeu (scripts/tl.sh la régénère).
+!build/timings.json
 
 # Médias générés (régénérables : tools/tts.py, tools/music.py, tools/sfx.py)
 public/voice/

@@ -58,9 +58,9 @@ const KIDS: {id: string; x: number; power: SkillId}[] = [
 const BADGE_Y = 470;
 
 /** Loupe levée devant l'œil droit (enfant vu de face). */
-const P_LOUPE: Pose = {R: [100, -136], L: [9, 4]};
+export const P_LOUPE: Pose = {R: [100, -136], L: [9, 4]};
 /** Yeux fermés, petit sourire : on respire. */
-const SERENE: Expr = {...EXPR.smile, eyeOpen: 0.08};
+export const SERENE: Expr = {...EXPR.smile, eyeOpen: 0.08};
 
 /* =====================================================================
  * Titre
@@ -368,7 +368,7 @@ const Emblem: React.FC<{x: number; y: number; s: number}> = ({x, y, s}) => (
 );
 
 /** Léo en super-héros (cape + écusson). */
-const HeroLeo: React.FC<{x: number; y: number; s: number; k: number; p?: Partial<React.ComponentProps<typeof Character>>}> = ({x, y, s, k, p = {}}) => (
+export const HeroLeo: React.FC<{x: number; y: number; s: number; k: number; p?: Partial<React.ComponentProps<typeof Character>>}> = ({x, y, s, k, p = {}}) => (
   <>
     <Cape x={x} y={y} s={s} k={k} />
     <Character id="leo" x={x} y={y} s={s} turn={0} {...p} />
