@@ -24,6 +24,7 @@ import {
 import {btn, h, icon, ICON, keyTone, letterBadge, powerBadge, raw, skillIconSvg, sprite, tone} from './dom';
 import {printLog, printTeacherGuide} from './print';
 import {choiceFor, isSeen, resetProgress, save, state} from './store';
+import {askConfirm} from './dialog';
 
 export type OverlayName = 'sommaire' | 'animateur' | 'carnet' | 'ressources' | 'aide';
 
@@ -314,8 +315,13 @@ const reglages = () => {
       'div.set-row.danger',
       null,
       h('span.set-txt', null, h('b', null, 'Nouvelle partie'), h('span', null, 'Efface les étapes vues, les choix, les votes et les notes (les réglages sont conservés). Pratique pour une autre classe.')),
-      btn('Réinitialiser', () => {
-        if (window.confirm('Effacer la progression de la classe (étapes vues, choix, votes, notes) ?')) {
+      btn('Réinitialiser', async () => {
+        const yes = await askConfirm(
+          'Effacer la progression ?',
+          'Les étapes vues, les choix, les votes et les notes de la classe seront effacés. Les réglages sont conservés.',
+          'Tout effacer',
+        );
+        if (yes) {
           resetProgress();
           closeOverlay();
           void go({kind: 'home'});

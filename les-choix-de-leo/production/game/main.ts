@@ -257,8 +257,24 @@ const boot = () => {
 
   preloadSfx(['pop', 'blip', 'tick', 'coin', 'whoosh', 'sparkle', 'ding', 'bell', 'success']);
 
-  const start = parseStep(location.hash) ?? {kind: 'home' as const};
-  void go(start, {anim: 'none', push: false});
+  // Dans l'aperçu en ligne de Claude, une nouvelle version recharge la page :
+  // on mémorise l'étape en cours pour y revenir (sans effet ailleurs).
+  type HotData = {step?: string};
+  type Hot = {snapshot?: (fn: () => HotData) => void; ready?: (fn: (d?: HotData) => void) => void; data?: HotData};
+  const hot = (window as unknown as {claude?: {hot?: Hot}}).claude?.hot;
+  hot?.snapshot?.(() => ({step: `#/${stepId(app.step)}`}));
+  let booted = false;
+  const boot = (d?: HotData) => {
+    if (booted) return;
+    booted = true;
+    const fromHash = location.hash.length > 2 ? parseStep(location.hash) : null;
+    const start = fromHash ?? (d?.step ? parseStep(d.step) : null) ?? {kind: 'home' as const};
+    void go(start, {anim: 'none', push: false});
+  };
+  if (hot?.ready) {
+    hot.ready(boot);
+    window.setTimeout(() => boot(), 1500);
+  } else boot(hot?.data);
 
   // Adresse modifiée à la main (ou lien direct vers une étape).
   window.addEventListener('hashchange', () => {

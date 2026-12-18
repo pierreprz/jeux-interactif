@@ -16,6 +16,7 @@ import {
 } from './data';
 import {h, letterBadge, powerBadge, raw, skillIconSvg} from './dom';
 import {choiceFor, isSeen, state} from './store';
+import {toast} from './dialog';
 
 const root = () => {
   let el = document.getElementById('print');
@@ -39,8 +40,28 @@ const doPrint = (kind: 'guide' | 'carnet' | 'diplome', content: HTMLElement, lan
     window.removeEventListener('afterprint', done);
   };
   window.addEventListener('afterprint', done);
+  // Si le navigateur refuse d'ouvrir l'impression (jeu affiché dans un cadre
+  // protégé, comme un aperçu en ligne), on le dit au lieu de ne rien faire.
+  let opened = false;
+  const onBefore = () => {
+    opened = true;
+  };
+  window.addEventListener('beforeprint', onBefore, {once: true});
   // Laisse le temps aux images de se charger.
-  window.setTimeout(() => window.print(), 250);
+  window.setTimeout(() => {
+    try {
+      window.print();
+    } catch {
+      /* refusé */
+    }
+    window.setTimeout(() => {
+      window.removeEventListener('beforeprint', onBefore);
+      if (!opened) {
+        done();
+        toast('L’impression est bloquée dans cette fenêtre. Ouvrez le jeu téléchargé (fichier index.html) pour imprimer.');
+      }
+    }, 1200);
+  }, 250);
 };
 
 const today = () => new Date().toLocaleDateString('fr-FR', {day: 'numeric', month: 'long', year: 'numeric'});

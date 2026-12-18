@@ -8,6 +8,7 @@ import {btn, h, icon, sprite, tone} from '../dom';
 import {hasProgress, resetProgress, state} from '../store';
 import {backdrop} from './common';
 import {openOverlay} from '../overlays';
+import {askConfirm} from '../dialog';
 
 export const homeScreen = (): Screen => {
   const last = parseStep(state.last || '');
@@ -27,8 +28,13 @@ export const homeScreen = (): Screen => {
   const actions = canResume
     ? [
         btn([icon('play'), h('span', null, 'Reprendre'), h('small', null, resumeLabel)], () => goId(state.last), 'btn-primary huge home-go'),
-        btn('Nouvelle partie', () => {
-          if (window.confirm('Recommencer depuis le début ? Les choix et les votes enregistrés seront effacés (les réglages sont conservés).')) {
+        btn('Nouvelle partie', async () => {
+          const yes = await askConfirm(
+            'Nouvelle partie ?',
+            'Les étapes vues, les choix, les votes et les notes de la classe seront effacés. Les réglages sont conservés.',
+            'Tout effacer et commencer',
+          );
+          if (yes) {
             resetProgress();
             start();
           }
