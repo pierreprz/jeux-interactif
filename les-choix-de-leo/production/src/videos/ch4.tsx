@@ -421,7 +421,7 @@ const S4Fred: React.FC = () => {
           table={{bottle: true}}
         />
       </Camera>
-      <Say seg="s4" who="fred" x={SEAT.fred.x} y={sayY('fred')} cam={cam} side="left" w={820} dx={-20} />
+      <Say seg="s4" who="fred" x={SEAT.fred.x} y={sayY('fred')} cam={cam} side="left" w={820} dx={-20} minY={345} />
       <Pressure v={lerp(f, S('s4'), E('s4'), 0.15, 0.5)} />
     </AbsoluteFill>
   );
@@ -1231,7 +1231,7 @@ const B2Insist: React.FC = () => {
         />
         <Layer>{f > S('s2') + 20 ? <Sweat x={SEAT.leo.x + 96} y={SEAT.leo.head - 70} s={1.1} /> : null}</Layer>
       </Camera>
-      <Say seg="s2" who="fred" x={SEAT.fred.x} y={sayY('fred')} cam={cam} side="left" w={700} />
+      <Say seg="s2" who="fred" x={SEAT.fred.x} y={sayY('fred')} cam={cam} side="left" w={700} minY={345} />
       <Pressure v={lerp(f, S('s2'), E('s2'), 0.45, 0.82)} />
     </AbsoluteFill>
   );
@@ -1832,7 +1832,7 @@ const C4Fred: React.FC = () => {
           }}
         />
       </Camera>
-      <Say seg="s4" who="fred" x={SEAT.fred.x} y={sayY('fred')} cam={cam} side="left" w={760} />
+      <Say seg="s4" who="fred" x={SEAT.fred.x} y={sayY('fred')} cam={cam} side="left" w={760} minY={345} />
       <OldPhoto x={440} y={640} at={cidre} stamp={rien} />
     </AbsoluteFill>
   );
