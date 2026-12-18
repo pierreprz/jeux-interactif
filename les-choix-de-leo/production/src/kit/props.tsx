@@ -240,7 +240,7 @@ export const TestSheet: React.FC<{mark?: string; comment?: string}> = ({mark, co
       <rect key={i} x={-120} y={-130 + i * 26} width={240} height={3} fill="#BFDBFE" />
     ))}
     <rect x={-150} y={-200} width={40} height={400} fill="none" stroke="#FCA5A5" strokeWidth={3} />
-    <text x={-90} y={-152} fontFamily={F.hand} fontSize={38} fill="#1E3A8A">
+    <text x={-100} y={-152} fontFamily={F.hand} fontSize={31} fill="#1E3A8A">
       Contrôle : fractions
     </text>
     {[0, 1, 2].map((i) => (
@@ -254,8 +254,12 @@ export const TestSheet: React.FC<{mark?: string; comment?: string}> = ({mark, co
       </text>
     ) : null}
     {comment ? (
-      <text x={0} y={170} textAnchor="middle" fontFamily={F.hand} fontSize={36} fill="#DC2626" transform="rotate(-3 0 170)">
-        {comment}
+      <text x={0} y={comment.includes('\n') ? 136 : 170} textAnchor="middle" fontFamily={F.hand} fontSize={32} fill="#DC2626" transform="rotate(-3 0 160)">
+        {comment.split('\n').map((line, i) => (
+          <tspan key={i} x={0} dy={i === 0 ? 0 : 38}>
+            {line}
+          </tspan>
+        ))}
       </text>
     ) : null}
   </g>

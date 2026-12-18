@@ -11,7 +11,7 @@ import {FloorShade, Frame, Glow, LinGrad, Moon, Plant, StarField, Win} from './s
 export const BEDROOM_FLOOR = 1000;
 export type RoomMood = 'night' | 'lamp' | 'phone' | 'evening' | 'morning';
 
-export const BedroomLeo: React.FC<{mood?: RoomMood; clock?: string; lampOn?: boolean}> = ({mood = 'night', clock = '00:30', lampOn}) => {
+export const BedroomLeo: React.FC<{mood?: RoomMood; clock?: string; lampOn?: boolean; desk?: boolean}> = ({mood = 'night', clock = '00:30', lampOn, desk = true}) => {
   const id = useUid('br');
   const f = useAbsFrame();
   const lamp = lampOn ?? (mood === 'lamp' || mood === 'evening');
@@ -89,7 +89,7 @@ export const BedroomLeo: React.FC<{mood?: RoomMood; clock?: string; lampOn?: boo
           <rect x={-1200} y={850} width={4400} height={16} fill={mood === 'morning' ? '#A9825E' : '#2A2140'} />
           <ellipse cx={980} cy={1000} rx={520} ry={70} fill="#6C4AB6" opacity={0.45} />
           {/* bureau */}
-          <g transform="translate(500 0)">
+          <g transform="translate(500 0)" opacity={desk ? 1 : 0}>
             <rect x={-260} y={640} width={520} height={34} rx={8} fill="#B5733E" />
             <rect x={-240} y={674} width={30} height={230} fill="#8A5A2F" />
             <rect x={210} y={674} width={30} height={230} fill="#8A5A2F" />

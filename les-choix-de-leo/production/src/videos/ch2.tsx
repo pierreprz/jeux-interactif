@@ -21,10 +21,10 @@ type CP = Partial<CharacterProps>;
 /* ---------- Éléments communs ---------- */
 
 /** Téléphone tenu à deux mains devant le torse. */
-const PHONE_LOW = {R: [12, -100] as [number, number], L: [12, -100] as [number, number]};
+export const PHONE_LOW = {R: [12, -100] as [number, number], L: [12, -100] as [number, number]};
 
 /** Léo assis dans son lit (couette au premier plan). */
-const LeoInBed: React.FC<{p?: CP; phone?: boolean; glow?: number}> = ({p = {}, phone, glow = 0}) => (
+export const LeoInBed: React.FC<{p?: CP; phone?: boolean; glow?: number}> = ({p = {}, phone, glow = 0}) => (
   <Layer depth={0.9}>
     <Character id="leo" x={1330} y={870} s={1} face={1} sit hideLegs expr="sleep" {...p} holdR={phone ? <PhoneShape w={44} h={80} glow={glow} /> : p.holdR} />
     <svg width={1} height={1} style={{position: 'absolute', overflow: 'visible'}}>
@@ -36,7 +36,7 @@ const LeoInBed: React.FC<{p?: CP; phone?: boolean; glow?: number}> = ({p = {}, p
 );
 
 /** Carte « jeu » (interface de Royaume Néon). */
-const GameCard: React.FC<{x: number; y: number; at: number; title: string; sub?: string; color: string; icon?: React.ReactNode; r?: number; s?: number}> = ({x, y, at: t, title, sub, color, icon, r = 0, s = 1}) => {
+export const GameCard: React.FC<{x: number; y: number; at: number; title: string; sub?: string; color: string; icon?: React.ReactNode; r?: number; s?: number}> = ({x, y, at: t, title, sub, color, icon, r = 0, s = 1}) => {
   const {f} = useShot();
   if (f < t) return null;
   const k = lerp(f, t, t + 12, 0, 1, ease.back);
@@ -82,13 +82,13 @@ const GamerChair: React.FC<{x: number; y: number}> = ({x, y}) => (
 );
 
 /** Petite flamme (série de jours). */
-const Flame: React.FC<{s?: number}> = ({s = 1}) => (
+export const Flame: React.FC<{s?: number}> = ({s = 1}) => (
   <svg width={70 * s} height={84 * s} viewBox="-35 -50 70 84">
     <path d="M 0 -46 C 22 -20 32 -6 26 12 C 20 28 -20 30 -26 12 C -32 -4 -14 -14 -12 -30 C -4 -20 -2 -14 0 -46 Z" fill="#FF7A1A" />
     <path d="M 0 -14 C 12 0 14 8 10 16 C 6 24 -8 24 -12 16 C -14 8 -6 2 0 -14 Z" fill="#FFD166" />
   </svg>
 );
-const Chest: React.FC<{s?: number}> = ({s = 1}) => (
+export const Chest: React.FC<{s?: number}> = ({s = 1}) => (
   <svg width={84 * s} height={70 * s} viewBox="-42 -36 84 70">
     <rect x={-38} y={-8} width={76} height={40} rx={6} fill="#B5733E" />
     <path d="M -38 -8 Q 0 -40 38 -8 Z" fill="#D98E4A" />
@@ -98,7 +98,7 @@ const Chest: React.FC<{s?: number}> = ({s = 1}) => (
 );
 
 /** Petit visage de Sami pour les cartes de jeu. */
-const PlayBtn: React.FC = () => (
+export const PlayBtn: React.FC = () => (
   <svg width={70} height={70} viewBox="-35 -35 70 70">
     <circle r={32} fill="#3DDC97" />
     <path d="M -10 -16 L 18 0 L -10 16 Z" fill="#FFFFFF" />
