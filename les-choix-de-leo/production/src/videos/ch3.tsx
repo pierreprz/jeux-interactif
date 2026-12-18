@@ -99,7 +99,7 @@ const StudyDesk: React.FC<{x?: number; y?: number; book?: 'open' | 'closed' | 'n
 };
 
 /** Léo assis derrière son bureau. */
-const LeoAtDesk: React.FC<{p?: CP; desk?: React.ComponentProps<typeof StudyDesk>}> = ({p = {}, desk = {}}) => (
+export const LeoAtDesk: React.FC<{p?: CP; desk?: React.ComponentProps<typeof StudyDesk>}> = ({p = {}, desk = {}}) => (
   <Layer>
     <Character id="leo" x={DX} y={SEAT} face={1} sit pose={P_DESK} {...p} />
     <StudyDesk {...desk} />
@@ -107,7 +107,7 @@ const LeoAtDesk: React.FC<{p?: CP; desk?: React.ComponentProps<typeof StudyDesk>
 );
 
 /** Nuage d'orage intérieur (pensée qui fait mal). */
-const StormCloud: React.FC<{x: number; y: number; s?: number; dark?: number; bolt?: boolean; pause?: number; children?: React.ReactNode}> = ({x, y, s = 1, dark = 1, bolt = true, pause = 0, children}) => {
+export const StormCloud: React.FC<{x: number; y: number; s?: number; dark?: number; bolt?: boolean; pause?: number; children?: React.ReactNode}> = ({x, y, s = 1, dark = 1, bolt = true, pause = 0, children}) => {
   const {f} = useShot();
   const wob = Math.sin(f * 0.15) * 4;
   const flash = bolt && Math.floor(f / 5) % 9 === 0;
@@ -183,7 +183,7 @@ const Knot: React.FC<{x: number; y: number; at: number}> = ({x, y, at: t}) => {
 };
 
 /** Pastille « signal du corps » (icône + légende). */
-const Signal: React.FC<{x: number; y: number; at: number; label: string; c: string; children: React.ReactNode}> = ({x, y, at: t, label, c, children}) => {
+export const Signal: React.FC<{x: number; y: number; at: number; label: string; c: string; children: React.ReactNode}> = ({x, y, at: t, label, c, children}) => {
   const {f} = useShot();
   if (f < t) return null;
   const k = lerp(f, t, t + 12, 0, 1, ease.back);
@@ -253,7 +253,7 @@ const ScreenTime: React.FC<{at: number; x: number; y: number}> = ({at: t, x, y})
 };
 
 /** Pensée-icône (bulle ronde avec un dessin). */
-const IconThought: React.FC<{x: number; y: number; at: number; children: React.ReactNode; tail?: 'left' | 'right'; c?: string; s?: number}> = ({x, y, at: t, children, tail = 'left', c = '#FFFFFF', s = 1}) => {
+export const IconThought: React.FC<{x: number; y: number; at: number; children: React.ReactNode; tail?: 'left' | 'right'; c?: string; s?: number}> = ({x, y, at: t, children, tail = 'left', c = '#FFFFFF', s = 1}) => {
   const {f} = useShot();
   if (f < t) return null;
   const k = lerp(f, t, t + 12, 0, 1, ease.back);
@@ -768,7 +768,7 @@ const Notebook: React.FC = () => (
 );
 
 /** Petit soleil (météo intérieure qui s'éclaircit). */
-const Sun: React.FC<{x: number; y: number; at: number; s?: number}> = ({x, y, at: t, s = 1}) => {
+export const Sun: React.FC<{x: number; y: number; at: number; s?: number}> = ({x, y, at: t, s = 1}) => {
   const {f} = useShot();
   if (f < t) return null;
   const k = lerp(f, t, t + 14, 0, 1, ease.back);

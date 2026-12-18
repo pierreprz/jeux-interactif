@@ -69,7 +69,7 @@ export const GameCard: React.FC<{x: number; y: number; at: number; title: string
 };
 
 /** Fauteuil de joueur (vu de face, derrière le personnage assis). */
-const GamerChair: React.FC<{x: number; y: number}> = ({x, y}) => (
+export const GamerChair: React.FC<{x: number; y: number}> = ({x, y}) => (
   <svg width={1} height={1} style={{position: 'absolute', overflow: 'visible'}}>
     <g transform={`translate(${x} ${y})`}>
       <rect x={-12} y={-210} width={24} height={150} fill="#2B2540" />
